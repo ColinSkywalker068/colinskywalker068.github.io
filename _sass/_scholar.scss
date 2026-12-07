@@ -176,8 +176,7 @@ a:hover { text-underline-offset: .24em; }
   border-bottom-color: var(--scholar-accent);
 }
 .publications ol.bibliography li .links .btn,
-.publications ol.bibliography li .links a.btn,
-.cv-download {
+.publications ol.bibliography li .links a.btn {
   border: 1px solid var(--scholar-accent);
   border-radius: 3px;
   color: var(--scholar-link);
@@ -186,8 +185,7 @@ a:hover { text-underline-offset: .24em; }
   padding: .26rem .58rem;
   line-height: 1.4;
 }
-.publications ol.bibliography li .links .btn:hover,
-.cv-download:hover { color: var(--scholar-link); background: var(--scholar-surface); }
+.publications ol.bibliography li .links .btn:hover { color: var(--scholar-link); background: var(--scholar-surface); }
 .publications .bibliography figure img,
 .projects img { box-shadow: none; max-width: 100%; height: auto; }
 .publications ol.bibliography .abbr figure { margin: .3rem 0; }
@@ -243,11 +241,44 @@ figcaption { font-size: .86rem; margin-top: .45rem; }
   gap: 1rem;
 }
 .gallery img { width: 100%; height: auto; }
-.cv-page { position: relative; }
-.cv-page .post-title { max-width: calc(100% - 9rem); }
 .cv .card-title { font-size: 1.55rem; }
 .cv .cv-section { margin-top: 1rem; padding: 1rem 0 .65rem; }
-.cv-download { position: absolute; top: .65rem; right: 0; display: inline-block; text-decoration: none; }
+#cv-viewer { max-width: 48rem; margin-inline: auto; }
+.cv-pdf-page {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border: 1px solid var(--scholar-rule);
+  background: white;
+}
+.cv-pdf-page canvas { display: block; width: 100%; height: auto; }
+.cv-pdf-page .textLayer {
+  --min-font-size: 1;
+  --total-scale-factor: 1;
+  --text-scale-factor: var(--min-font-size);
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+  position: absolute;
+  inset: 0 auto auto 0;
+  line-height: 1;
+  transform: scale(var(--cv-page-scale, 1));
+  transform-origin: top left;
+}
+.cv-pdf-page .textLayer :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+}
+.cv-pdf-page .textLayer > :not(.markedContent),
+.cv-pdf-page .textLayer .markedContent span:not(.markedContent) {
+  font-size: calc(var(--text-scale-factor) * var(--font-height, 0));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1)) scale(var(--min-font-size-inv));
+}
+.cv-pdf-page .textLayer .markedContent { display: contents; }
+.cv-pdf-page .textLayer ::selection { color: transparent; background: #4d85c75c; }
+.cv-fallback .post-header { display: none; }
+
 .cv .list-group-item { padding-inline: 0; }
 .cv .card-text { color: var(--scholar-text); }
 .skip-link {
@@ -290,7 +321,7 @@ footer.sticky-bottom {
     --scholar-link: #222;
     --scholar-rule: #bbb;
   }
-  #navbar, footer, .cv-download, .skip-link { display: none !important; }
+  #navbar, footer, .skip-link { display: none !important; }
   body.fixed-top-nav { padding: 0; font: 10pt/1.35 Arial, sans-serif; }
   .cv, .cv .card-text { font-family: Arial, sans-serif; }
   .cv-page h1, .cv-page h2 { font-family: Georgia, serif; }
