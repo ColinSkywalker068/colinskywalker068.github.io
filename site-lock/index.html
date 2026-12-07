@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; worker-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Private website</title>
+  <link rel="stylesheet" href="/site-lock.css">
+  <script type="module" src="/unlock-site.mjs"></script>
+</head>
+<body>
+  <main id="gate">
+    <h1>Private website</h1>
+    <form id="unlock" method="post">
+      <fieldset disabled>
+        <label for="password">Website password</label>
+        <div class="fields">
+          <input id="password" type="password" autocomplete="off" required aria-describedby="status">
+          <button type="submit">Unlock website</button>
+        </div>
+      </fieldset>
+    </form>
+    <p id="status" role="status"></p>
+    <noscript><p>JavaScript is required to unlock the website.</p></noscript>
+  </main>
+  <section id="reader" hidden>
+    <div class="toolbar"><button id="lock" type="button">Lock website</button></div>
+    <iframe title="Unlocked website" referrerpolicy="no-referrer"></iframe>
+  </section>
+</body>
+</html>

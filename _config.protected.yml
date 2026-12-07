@@ -1,0 +1,6 @@
+baseurl: /__site__/__session__
+protected_package: true
+third_party_libraries:
+  google_fonts:
+    url:
+      fonts: /__site__/__session__/assets/css/fonts.css

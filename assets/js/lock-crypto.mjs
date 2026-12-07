@@ -1,16 +1,16 @@
-// CV01 stores a four-byte version, 16-byte salt, 12-byte IV, and ciphertext
+// The format stores a four-byte version, 16-byte salt, 12-byte IV, and ciphertext
 // followed by the 16-byte GCM authentication tag.
 const headerSize = 32;
 const iterations = 1_000_000;
 
-export function validateEncryptedCV(bytes) {
+export function validateEncryptedFile(bytes, expectedVersion) {
   const version = new TextDecoder().decode(bytes.subarray(0, 4));
-  if (version !== "CV01" || bytes.length <= headerSize + 16) {
-    throw new Error("Invalid encrypted CV format");
+  if (version !== expectedVersion || bytes.length <= headerSize + 16) {
+    throw new Error("Invalid encrypted file format");
   }
 }
 
-export async function decryptCV(bytes, password) {
+export async function decryptFile(bytes, password) {
   const passwordBytes = new TextEncoder().encode(password);
   let material;
 

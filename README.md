@@ -46,3 +46,16 @@ The preview opens at `http://127.0.0.1:4000/`. For a production build, run `JEKY
 ## Deploy on GitHub Pages
 
 The public site is hosted at [colinskywalker068.github.io](https://colinskywalker068.github.io/). Its public repository uses **GitHub Actions** as the publishing source in **Settings → Pages**. Push to `main` or run **Deploy GitHub Pages** from Actions to build and publish the generated site.
+
+### Site password lock
+
+GitHub Pages publishes the lock screen and the encrypted build while `site-lock/site.enc` is present. The source repository and its history are public. The browser unlocks the protected site and CV together.
+
+To update the locked deployment, build the protected snapshot and seal it with the same password used by the CV:
+
+```sh
+JEKYLL_ENV=production bundle exec jekyll build --strict_front_matter --config _config.yml,_config.protected.yml --destination .qa/protected-build
+python bin/encrypt_site.py .qa/protected-build site-lock/site.enc
+```
+
+Commit the updated encrypted snapshot. To restore the public deployment, remove `site-lock/site.enc` and push. The standalone CV password lock remains when the rest of the site is public.

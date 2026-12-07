@@ -65,6 +65,7 @@ exclude:
   - LICENSE
   - test
   - bin
+  - site-lock
   - vendor
   - Colin_Zhao_CV_old.pdf
   - polished_natural.jpg

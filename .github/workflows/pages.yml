@@ -19,13 +19,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test theme preferences
+        run: node --test test/theme.test.cjs
+      - name: Stage password-locked site
+        if: hashFiles('site-lock/site.enc') != ''
+        run: python3 bin/stage_locked_site.py _site
       - uses: ruby/setup-ruby@v1
+        if: hashFiles('site-lock/site.enc') == ''
         with:
           ruby-version: "3.3"
           bundler-cache: true
-      - name: Test theme preferences
-        run: node --test test/theme.test.cjs
-      - name: Build Jekyll site
+      - name: Build public Jekyll site
+        if: hashFiles('site-lock/site.enc') == ''
         env:
           JEKYLL_ENV: production
         run: bundle exec jekyll build --strict_front_matter

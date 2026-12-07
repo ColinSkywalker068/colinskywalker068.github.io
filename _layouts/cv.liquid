@@ -7,19 +7,25 @@ layout: default
     <p class="post-description">{{ page.description }}</p>
   </header>
 
-  <form id="cv-unlock" class="cv-unlock" method="post">
-    <fieldset disabled>
-      <label for="cv-password">CV password</label>
-      <div class="cv-unlock-controls">
-        <input id="cv-password" type="password" autocomplete="off" required aria-describedby="cv-viewer-status">
-        <button type="submit">Unlock CV</button>
-      </div>
-    </fieldset>
-  </form>
-  <p id="cv-viewer-status" class="cv-lock-status" role="status" aria-live="polite"></p>
-  <noscript><p>JavaScript is required to unlock the CV.</p></noscript>
+  {% if site.protected_package %}
+    <p id="cv-viewer-status" class="cv-lock-status" role="status"></p>
+    <div id="cv-viewer" data-authorized-pdf="{{ '/assets/pdf/colin-zhao-cv.pdf' | relative_url }}" hidden></div>
+    <script src="{{ '/assets/js/cv-protected.mjs' | relative_url | bust_file_cache }}" type="module"></script>
+  {% else %}
+    <form id="cv-unlock" class="cv-unlock" method="post">
+      <fieldset disabled>
+        <label for="cv-password">CV password</label>
+        <div class="cv-unlock-controls">
+          <input id="cv-password" type="password" autocomplete="off" required aria-describedby="cv-viewer-status">
+          <button type="submit">Unlock CV</button>
+        </div>
+      </fieldset>
+    </form>
+    <p id="cv-viewer-status" class="cv-lock-status" role="status" aria-live="polite"></p>
+    <noscript><p>JavaScript is required to unlock the CV.</p></noscript>
 
-  <button id="cv-lock" class="cv-lock-button" type="button" hidden>Lock CV</button>
-  <div id="cv-viewer" data-encrypted-pdf="{{ page.cv_locked_file | relative_url | bust_file_cache }}" hidden></div>
-  <script src="{{ '/assets/js/cv-viewer.mjs' | relative_url | bust_file_cache }}" type="module"></script>
+    <button id="cv-lock" class="cv-lock-button" type="button" hidden>Lock CV</button>
+    <div id="cv-viewer" data-encrypted-pdf="{{ page.cv_locked_file | relative_url | bust_file_cache }}" hidden></div>
+    <script src="{{ '/assets/js/cv-viewer.mjs' | relative_url | bust_file_cache }}" type="module"></script>
+  {% endif %}
 </div>
