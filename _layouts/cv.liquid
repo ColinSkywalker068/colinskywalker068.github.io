@@ -7,12 +7,19 @@ layout: default
     <p class="post-description">{{ page.description }}</p>
   </header>
 
-  <p id="cv-viewer-status" role="status" hidden></p>
-  <div id="cv-viewer" data-pdf="{{ page.cv_pdf_file | relative_url }}" hidden></div>
-  <script src="{{ '/assets/js/cv-viewer.mjs' | relative_url }}" type="module"></script>
+  <form id="cv-unlock" class="cv-unlock" method="post">
+    <fieldset disabled>
+      <label for="cv-password">CV password</label>
+      <div class="cv-unlock-controls">
+        <input id="cv-password" type="password" autocomplete="off" required aria-describedby="cv-viewer-status">
+        <button type="submit">Unlock CV</button>
+      </div>
+    </fieldset>
+  </form>
+  <p id="cv-viewer-status" class="cv-lock-status" role="status" aria-live="polite"></p>
+  <noscript><p>JavaScript is required to unlock the CV.</p></noscript>
 
-  <div id="cv-fallback" class="cv-fallback">
-    {% capture cv_markup %}{% al_folio_cv_render %}{% endcapture %}
-    {{ cv_markup | replace: '<h3 class="card-title', '<h2 class="card-title' | replace: '</h3>', '</h2>' | replace: 'card mt-3 p-3', 'card cv-section' }}
-  </div>
+  <button id="cv-lock" class="cv-lock-button" type="button" hidden>Lock CV</button>
+  <div id="cv-viewer" data-encrypted-pdf="{{ page.cv_locked_file | relative_url | bust_file_cache }}" hidden></div>
+  <script src="{{ '/assets/js/cv-viewer.mjs' | relative_url | bust_file_cache }}" type="module"></script>
 </div>

@@ -11,14 +11,24 @@ This site uses [al-folio v1.2](https://github.com/alshedivat/al-folio/tree/v1.2)
 | News | `_news/YYYY-MM-DD-title.md` |
 | Publications | `_bibliography/papers.bib` |
 | Projects | `_projects/` and the existing category list in `_pages/projects.md` |
-| CV | `assets/pdf/Colin_Zhao_CV.pdf` and the text fallback in `_data/cv.yml` |
+| CV | Encrypted file in `assets/pdf/colin-zhao-cv.enc` |
 | Personal writing | `_pages/personal.md` and the optional `_notes/` collection |
 
 Copy an existing entry to add news or a project. A project can contain Markdown, math, a diagram, or a video. Supply alt text and captions where needed. For a gallery, wrap figures with captions in a `div` using the `gallery` class. For an essay, add a file under `_notes` with `layout: page`, a `title`, and a `date`. The personal page links to each note.
 
 Add publications in BibTeX. Use `selected = {true}` for the homepage, `preview` and `preview_alt` for thumbnails, and `bibtex_show = {true}` to expose the citation. Use `pdf`, `arxiv`, `website`, `code`, or `dataset` for available resources. Give a preprint its real status in the `journal` or `note` field. The G³VLA figure comes from [Peng et al.](https://arxiv.org/abs/2606.24472) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and was resized for the web.
 
-The Google Scholar profile URL and additional personal essays or galleries can be added when available. Replace the CV PDF under `assets/pdf/` and update the text fallback in `_data/cv.yml`. The viewer uses the locally hosted PDF.js 6.5.438 display and worker builds. Their Apache license is in `assets/js/pdfjs/LICENSE`. The supplied older CV and full-size source portrait are excluded from Git and the Jekyll build.
+The Google Scholar profile URL and additional personal essays or galleries can be added when available. The supplied full-size source portrait is excluded from Git and the Jekyll build.
+
+### Replace the locked CV
+
+Keep the original PDF outside the site's tracked assets. Run `python -m pip install cryptography` if needed, then run:
+
+```sh
+python bin/encrypt_cv.py /path/to/local-cv.pdf assets/pdf/colin-zhao-cv.enc
+```
+
+Enter the password when prompted. Commit the encrypted file. The CV page decrypts it in the browser and renders it with locally hosted PDF.js 6.5.438. The viewer ships with the Apache license in `assets/js/pdfjs/LICENSE`. Anyone who knows the password can recover the original PDF from the encrypted file.
 
 ## Run locally
 

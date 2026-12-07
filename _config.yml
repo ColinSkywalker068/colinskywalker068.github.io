@@ -64,6 +64,7 @@ exclude:
   - Gemfile.lock
   - LICENSE
   - test
+  - bin
   - vendor
   - Colin_Zhao_CV_old.pdf
   - polished_natural.jpg

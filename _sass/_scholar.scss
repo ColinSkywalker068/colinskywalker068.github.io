@@ -277,7 +277,33 @@ figcaption { font-size: .86rem; margin-top: .45rem; }
 }
 .cv-pdf-page .textLayer .markedContent { display: contents; }
 .cv-pdf-page .textLayer ::selection { color: transparent; background: #4d85c75c; }
-.cv-fallback .post-header { display: none; }
+.cv-page [hidden] { display: none !important; }
+.cv-unlock { max-width: 26rem; }
+.cv-unlock fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.cv-unlock label { display: block; margin-bottom: .45rem; font-weight: 600; }
+.cv-unlock-controls { display: flex; gap: .65rem; }
+.cv-unlock input {
+  flex: 1;
+  min-width: 0;
+  background: var(--scholar-surface);
+  border: 1px solid var(--scholar-meta);
+  border-radius: 3px;
+  padding: .45rem .65rem;
+  color: var(--scholar-text);
+}
+.cv-unlock button, .cv-lock-button {
+  border: 1px solid var(--scholar-link);
+  border-radius: 3px;
+  background: var(--scholar-surface);
+  color: var(--scholar-link);
+  padding: .45rem .7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cv-unlock button:disabled { cursor: wait; }
+.cv-lock-button { margin-bottom: 1rem; }
+.cv-lock-status { margin: .7rem 0; }
+.cv-lock-status:empty { display: none; }
 
 .cv .list-group-item { padding-inline: 0; }
 .cv .card-text { color: var(--scholar-text); }
