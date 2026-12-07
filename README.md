@@ -35,4 +35,4 @@ The preview opens at `http://127.0.0.1:4000/`. For a production build, run `JEKY
 
 ## Deploy on GitHub Pages
 
-Keep the source repository private. In **Settings → Pages**, set the source to **GitHub Actions**. GitHub requires an eligible plan to enable Pages on private repositories. Push to `main` or run **Deploy GitHub Pages** from Actions to build and publish the generated site.
+The public site is hosted at [colinskywalker068.github.io](https://colinskywalker068.github.io/). Its public repository uses **GitHub Actions** as the publishing source in **Settings → Pages**. Push to `main` or run **Deploy GitHub Pages** from Actions to build and publish the generated site.
