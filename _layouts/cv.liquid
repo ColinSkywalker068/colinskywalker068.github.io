@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<div class="cv-page">
+  {% if page.download_pdf %}
+    <a class="cv-download" href="{{ page.download_pdf | relative_url }}" download>Download CV (PDF)</a>
+  {% endif %}
+  {% capture cv_markup %}{% al_folio_cv_render %}{% endcapture %}
+  {{ cv_markup | replace: '<h3 class="card-title', '<h2 class="card-title' | replace: '</h3>', '</h2>' | replace: 'card mt-3 p-3', 'card cv-section' }}
+</div>

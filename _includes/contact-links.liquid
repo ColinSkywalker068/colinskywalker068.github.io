@@ -1,0 +1,11 @@
+<ul class="contact-links" aria-label="Contact and profiles">
+  {% for contact in site.data.contact %}
+    <li>
+      {% if contact.path %}
+        <a href="{{ contact.path | relative_url }}">{{ contact.name }}</a>
+      {% elsif contact.url %}
+        <a href="{{ contact.url }}">{{ contact.name }}</a>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

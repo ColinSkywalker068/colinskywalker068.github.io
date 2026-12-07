@@ -1,0 +1,126 @@
+title: blank
+first_name: Colin
+last_name: Zhao
+lang: en
+url: https://colinskywalker068.github.io
+baseurl: ""
+description: Colin Zhao is an undergraduate researcher in Computer Science and Mathematics at New York University.
+keywords: Colin Zhao, New York University, robot learning, embodied intelligence, computer vision, machine learning
+icon: favicon.png
+og_image: /assets/img/colin-zhao-share.jpg
+serve_og_meta: true
+serve_schema_org: true
+footer_text: 'Email <a href="mailto:yz11445@nyu.edu">Colin</a> · Built with <a href="https://github.com/alshedivat/al-folio">al-folio</a>.'
+
+theme: al_folio_core
+al_folio:
+  api_version: 1
+  style_engine: tailwind
+  tailwind:
+    version: 4.1.18
+    preflight: false
+    css_entry: assets/tailwind/app.css
+  distill:
+    engine: distillpub-template
+    source: al-org-dev/distill-template#al-folio
+    allow_remote_loader: false
+  features:
+    cv:
+      enabled: true
+  compat:
+    bootstrap:
+      enabled: false
+
+navbar_fixed: true
+footer_fixed: false
+max_width: 990px
+search_enabled: false
+bib_search: true
+enable_darkmode: true
+enable_math: true
+enable_masonry: false
+enable_project_categories: true
+enable_publication_thumbnails: true
+enable_publication_badges: false
+enable_progressbar: false
+enable_medium_zoom: false
+back_to_top: false
+lazy_loading_images: true
+
+collections:
+  news:
+    output: true
+  projects:
+    output: true
+  notes:
+    output: true
+    permalink: /personal/:name/
+
+include: ["_pages"]
+exclude:
+  - README.md
+  - CONTRIBUTING.md
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - test
+  - vendor
+  - Colin_Zhao_CV_old.pdf
+  - polished_natural.jpg
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+sass:
+  style: compressed
+
+plugins:
+  - al_citations
+  - al_folio_core
+  - al_folio_cv
+  - al_icons
+  - al_math
+  - al_search
+  - jekyll-cache-bust
+  - jekyll-feed
+  - jekyll-link-attributes
+  - jekyll-regex-replace
+  - jekyll/scholar
+  - jekyll-sitemap
+  - jekyll-socials
+  - jekyll-toc
+
+scholar:
+  last_name: [Zhao]
+  first_name: [Colin, Yongzhe]
+  style: apa
+  locale: en
+  source: /_bibliography/
+  bibliography: papers.bib
+  bibliography_template: bib
+  bibtex_filters: [latex, smallcaps, superscript]
+  replace_strings: true
+  join_strings: true
+  query: "@*"
+  group_by: year
+  group_order: descending
+  sort_by: year,month
+  order: descending
+
+external_links:
+  enabled: false
+
+third_party_libraries:
+  google_fonts:
+    url:
+      fonts: /assets/css/fonts.css
+  mathjax:
+    integrity:
+      js: "sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="
+    local:
+      fonts: "output/chtml/fonts/woff-v2/"
+    url:
+      fonts: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2/"
+      js: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"
+    version: "3.2.2"

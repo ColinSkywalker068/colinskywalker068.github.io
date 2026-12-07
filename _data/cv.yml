@@ -1,0 +1,37 @@
+cv:
+  name: Colin Zhao
+  label: Undergraduate researcher
+  sections:
+    Education:
+      - institution: New York University Shanghai
+        area: Computer Science and Mathematics
+        start_date: "2024-08"
+        end_date: present
+    Research Experience:
+      - label: Undergraduate research, NYU Shanghai
+        details: Camera-geometry integration for vision-language-action models and experimental work in simulation and on robots.
+    Publications:
+      - title: "G³VLA: Geometric Inductive Bias for Vision-Language-Action Models"
+        authors: [Yue Peng, "**Yongzhe Zhao**", Artur Habuda, Khuyen Pham, Yanheng Zhu, Tran Nguyen Le, Fares Abu-Dakka, Li Guo]
+        date: "2026"
+        publisher: arXiv preprint
+        url: https://arxiv.org/abs/2606.24472
+    Professional Experience:
+      - label: Research Assistant, NYU Shanghai
+        details: Research with Prof. Li Guo, starting May 2026.
+      - label: Learning Assistant, Academic Resources Center, NYU Shanghai
+        details: September 2025 to May 2026. CRLA Level 1 certification.
+    Honors and Awards:
+      - title: Dean’s List
+        awarder: NYU Shanghai
+        summary: 2024–2025 and 2025–2026.
+    Technical Skills:
+      - label: Programming
+        details: Python, C, Assembly, LaTeX
+      - label: Robotics and development
+        details: ROS 2, OpenCV, Git, Docker, CAN, embedded systems
+    Academic Activities:
+      - label: NYU Shanghai Robotics Club
+        details: Vision team lead.
+      - label: Ultraviolet Robotics, NYU Tandon
+        details: Team member.
