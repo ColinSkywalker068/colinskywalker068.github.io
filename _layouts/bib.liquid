@@ -63,7 +63,7 @@
   {% endif %}
 
   <!-- Entry bib key -->
-  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
+  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-10{% else %}col-sm-12{% endif %}">
     <!-- Title -->
     <div class="title">{{ entry.title }}</div>
     <!-- Author -->
@@ -101,6 +101,7 @@
           {%- endif %}
           {%- if forloop.last and author_array_limit == author_array_size %}and {% endif -%}
         {% endif %}
+        <span class="author-name">
         {%- if author_is_self -%}
           <em>
             {{- author.first }}
@@ -117,7 +118,8 @@
             {{ author_last_html -}}
           {% endif %}
         {%- endif -%}
-      {% endfor %}
+        </span>
+      {%- endfor %}
       {%- assign more_authors = author_array_size | minus: author_array_limit -%}
 
       {%- assign more_authors_hide = more_authors | append: ' more author' -%}
@@ -161,7 +163,9 @@
     <!-- Journal/Book title and date -->
     {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
     {% assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' %}
-    {% if entry.type == 'article' %}
+    {% if entry.arxiv and entry.journal contains 'arXiv preprint' %}
+      {% assign entrytype = 'arXiv preprint' %}
+    {% elsif entry.type == 'article' %}
       {% capture entrytype %}<em>{{ entry.journal }}</em>{% endcapture %}
     {% elsif proceedings contains entry.type %}
       {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
@@ -193,9 +197,7 @@
     <div class="periodical">
       {{ periodical | strip }}
     </div>
-    <div class="periodical">
-      {{ entry.note | strip }}
-    </div>
+    {% if entry.note %}<div class="periodical">{{ entry.note | strip }}</div>{% endif %}
 
     <!-- Links/Buttons -->
     <div class="links">
@@ -207,7 +209,8 @@
       {% if entry.abstract %}
         <button type="button" class="abstract btn btn-sm z-depth-0" aria-expanded="false">Abstract</button>
       {% endif %}
-      {% if entry.doi %}
+      {% assign arxiv_doi = entry.arxiv | prepend: '10.48550/arXiv.' %}
+      {% if entry.doi and entry.doi != arxiv_doi %}
         <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0">DOI</a>
       {% endif %}
       {% if entry.arxiv %}
@@ -215,9 +218,6 @@
       {% endif %}
       {% if entry.hal %}
         <a href="https://hal.science/{{ entry.hal }}" class="btn btn-sm z-depth-0">HAL</a>
-      {% endif %}
-      {% if entry.bibtex_show %}
-        <button type="button" class="bibtex btn btn-sm z-depth-0" aria-expanded="false">BibTeX</button>
       {% endif %}
       {% if entry.html %}
         {% if entry.html contains '://' %}
@@ -266,7 +266,10 @@
         {% endif %}
       {% endif %}
       {% if entry.website %}
-        <a href="{{ entry.website }}" class="btn btn-sm z-depth-0">Website</a>
+        <a href="{{ entry.website }}" class="btn btn-sm z-depth-0">Project</a>
+      {% endif %}
+      {% if entry.bibtex_show %}
+        <button type="button" class="bibtex btn btn-sm z-depth-0" aria-expanded="false">BibTeX</button>
       {% endif %}
     </div>
     {% if site.enable_publication_badges %}
@@ -389,10 +392,7 @@
     {% if entry.bibtex_show %}
       <!-- Hidden bibtex block -->
       <div class="bibtex hidden">
-        {% capture citation_markup %}{% highlight bibtex %}
-        {{- entry.bibtex | hideCustomBibtex -}}
-      {% endhighlight %}{% endcapture %}
-        {{ citation_markup | replace: "<pre>", '<pre tabindex="0" aria-label="BibTeX citation">' }}
+        <pre tabindex="0" aria-label="BibTeX citation"><code>{{ entry.bibtex | hideCustomBibtex | strip | escape }}</code></pre>
       </div>
     {% endif %}
 

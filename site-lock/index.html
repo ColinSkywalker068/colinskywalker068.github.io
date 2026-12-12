@@ -15,10 +15,10 @@
     <h1>Private website</h1>
     <form id="unlock" method="post">
       <fieldset disabled>
-        <label for="password">Website password</label>
+        <label for="password">Password</label>
         <div class="fields">
-          <input id="password" type="password" autocomplete="off" required aria-describedby="status">
-          <button type="submit">Unlock website</button>
+          <input id="password" type="password" autocomplete="off" required aria-label="Website password" aria-describedby="status">
+          <button type="submit">Unlock</button>
         </div>
       </fieldset>
     </form>
@@ -26,7 +26,7 @@
     <noscript><p>JavaScript is required to unlock the website.</p></noscript>
   </main>
   <section id="reader" hidden>
-    <div class="toolbar"><button id="lock" type="button">Lock website</button></div>
+    <button id="lock" type="button" hidden>Lock website</button>
     <iframe title="Unlocked website" referrerpolicy="no-referrer"></iframe>
   </section>
 </body>

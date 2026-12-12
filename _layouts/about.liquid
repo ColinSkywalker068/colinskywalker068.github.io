@@ -29,7 +29,7 @@ layout: default
           {% if page.profile.image_small %}
             {% assign profile_small_path = page.profile.image_small | prepend: 'assets/img/' %}
             <img src="{{ profile_image_path | relative_url }}" srcset="{{ profile_small_path | relative_url }} 360w, {{ profile_image_path | relative_url }} 720w"
-              sizes="(max-width: 575px) 184px, 248px" class="profile-photo" width="720" height="900" loading="eager" fetchpriority="high"
+              sizes="(max-width: 575px) 28vw, (max-width: 800px) 24vw, 204px" class="profile-photo" width="720" height="900" loading="eager" fetchpriority="high"
               alt="{{ page.profile.image_alt | default: site.title | escape }}">
           {% else %}
             {% include figure.liquid loading="eager" path=profile_image_path class=profile_image_class alt=page.profile.image_alt cache_bust=true %}
@@ -46,9 +46,12 @@ layout: default
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
+      <div class="section-heading">
+        <h2>news</h2>
+        {% if page.announcements.limit and site.news.size > page.announcements.limit %}
+          <a href="{{ '/news/' | relative_url }}">All news</a>
+        {% endif %}
+      </div>
       {% include news.liquid limit=true %}
     {% endif %}
 
@@ -62,9 +65,9 @@ layout: default
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
+      <div class="section-heading">
+        <h2><a href="{{ '/publications/' | relative_url }}">selected publications</a></h2>
+      </div>
       {% include selected_papers.liquid %}
     {% endif %}
 

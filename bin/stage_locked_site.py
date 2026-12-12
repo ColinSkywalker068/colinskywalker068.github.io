@@ -5,7 +5,7 @@ from pathlib import Path
 from shutil import copyfile
 
 PUBLIC_FILES = ("index.html", "robots.txt", "site-lock.css", "unlock-site.mjs", "site-lock-worker.js", "site.enc")
-SHELL_ROUTES = ("cv", "news", "personal", "projects", "projects/g3vla", "projects/panda-teleop", "publications")
+SHELL_ROUTES = ("cv", "news", "personal", "projects", "projects/g3vla", "publications")
 
 
 def main() -> None:

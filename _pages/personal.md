@@ -2,18 +2,11 @@
 layout: page
 permalink: /personal/
 title: personal
-description: Interests beyond computer science.
 nav: true
 nav_order: 5
 ---
 
-## Chinese art history
-
-Chinese art history is one of my interests outside computer science.
-
-## Buddhist art
-
-I’m also interested in Buddhist art.
+Outside robotics, I’m interested in Chinese art history and Buddhist art.
 
 {% assign notes = site.notes | sort: 'date' | reverse %}
 {% if notes.size > 0 %}

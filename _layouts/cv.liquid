@@ -2,9 +2,8 @@
 layout: default
 ---
 <div class="cv-page">
-  <header class="post-header">
+  <header class="post-header{% if site.protected_package %} sr-only{% endif %}">
     <h1 class="post-title">{{ page.title }}</h1>
-    <p class="post-description">{{ page.description }}</p>
   </header>
 
   {% if site.protected_package %}

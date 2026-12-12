@@ -61,7 +61,7 @@ form.addEventListener("submit", async event => {
   const currentAttempt = ++attempt;
   let password = passwordInput.value;
   passwordInput.value = "";
-  status.textContent = "Unlocking website…";
+  status.textContent = "Unlocking…";
   let message = "The website couldn’t be opened. Try again.";
   let bytes;
 
@@ -99,7 +99,7 @@ form.addEventListener("submit", async event => {
     gate.hidden = true;
     reader.hidden = false;
     status.textContent = "";
-    lockButton.focus();
+    frame.focus();
   } catch {
     if (currentAttempt === attempt) status.textContent = message;
   } finally {
@@ -114,11 +114,18 @@ form.addEventListener("submit", async event => {
 
 frame.addEventListener("load", () => {
   if (!session) return;
+  // Retain a way to relock even on a document without the site navigation.
+  lockButton.hidden = false;
   try {
     const current = frame.contentWindow.location;
     if (!current.pathname.startsWith(session.prefix + "/")) return;
     history.replaceState(null, "", current.pathname.slice(session.prefix.length) + current.search + current.hash);
     document.title = frame.contentDocument.title || "Private website";
+    const navLock = frame.contentDocument.querySelector("#nav-lock");
+    if (navLock) {
+      navLock.addEventListener("click", () => lock(true));
+      lockButton.hidden = true;
+    }
 
     for (const link of frame.contentDocument.links) {
       const url = new URL(link.href);

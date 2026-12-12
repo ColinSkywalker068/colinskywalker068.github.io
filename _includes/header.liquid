@@ -123,8 +123,23 @@
       </div>
       {% if site.enable_darkmode %}
         <button id="light-toggle" class="theme-toggle" type="button" aria-label="Switch color theme">
-          <span id="light-toggle-dark" aria-hidden="true">☾</span>
-          <span id="light-toggle-light" aria-hidden="true">☼</span>
+          <span id="light-toggle-dark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
+          </span>
+          <span id="light-toggle-light" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>
+            </svg>
+          </span>
+        </button>
+      {% endif %}
+      {% if site.protected_package %}
+        <button id="nav-lock" type="button" aria-label="Lock website" title="Lock website">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <rect x="5" y="10" width="14" height="11" rx="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>
+          </svg>
         </button>
       {% endif %}
     </div>

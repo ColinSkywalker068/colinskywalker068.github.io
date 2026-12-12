@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: 'Computer Science and Mathematics · <a href="https://www.nyu.edu/">New York University</a>'
+subtitle: 'Computer Science and Mathematics <span aria-hidden="true">·</span> <a href="https://www.nyu.edu/">New York University</a>'
 profile:
   align: right
   image: colin-zhao.webp
@@ -11,10 +11,10 @@ profile:
 announcements:
   enabled: true
   scrollable: false
-  limit: 4
+  limit: 1
 selected_papers: true
 ---
 
-I’m an undergraduate researcher studying computer science and mathematics at New York University. My interests span **robot learning and embodied intelligence**, especially how robots use visual and physical information to learn manipulation. I also work across computer vision and machine learning.
+I’m an undergraduate researcher in robot learning and computer vision. I study how robots use visual and physical feedback to grasp and move objects.
 
 {% include contact-links.liquid %}

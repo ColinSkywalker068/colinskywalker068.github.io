@@ -24,18 +24,18 @@
 [hidden] { display: none !important; }
 html, body { margin: 0; }
 body { background: var(--background); color: var(--text); font: 1rem/1.55 system-ui, sans-serif; }
-main { margin: min(18vh, 10rem) auto 0; width: min(100% - 2rem, 26rem); }
-h1 { font: 500 clamp(2.3rem, 7vw, 3rem)/1.08 Georgia, serif; color: var(--heading); }
+main { margin: min(28vh, 16rem) auto 0; width: min(100% - 2.5rem, 23rem); }
+h1 { margin: 0 0 1.6rem; font: 500 clamp(2rem, 7vw, 2.45rem)/1.15 Georgia, serif; color: var(--heading); }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-label { display: block; font-weight: 600; margin-bottom: .45rem; }
+label { display: block; font-size: .9rem; font-weight: 500; margin-bottom: .4rem; }
 .fields { display: flex; flex-wrap: wrap; gap: .65rem; }
 input, button { border-radius: 3px; padding: .6rem .75rem; font: inherit; min-height: 44px; }
 input { flex: 1; min-width: 9rem; background: var(--surface); border: 1px solid var(--line); color: var(--text); }
-button { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); cursor: pointer; }
+button { background: var(--accent); color: var(--background); border: 1px solid var(--accent); cursor: pointer; font-weight: 500; padding-inline: 1.1rem; }
+button:hover { background: var(--background); color: var(--accent); }
 button:disabled { cursor: wait; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-#status { min-height: 1.6rem; }
-#reader { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
-.toolbar { display: flex; justify-content: flex-end; padding: .25rem .75rem; border-bottom: 1px solid var(--surface); }
-.toolbar button { min-height: 36px; padding: .3rem .65rem; font-size: .86rem; }
-iframe { width: 100%; height: 100%; border: 0; }
+#status { min-height: 1.6rem; font-size: .9rem; }
+#reader { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+#lock { align-self: flex-end; margin: .5rem; font-size: .875rem; }
+iframe { flex: 1; width: 100%; min-height: 0; border: 0; }

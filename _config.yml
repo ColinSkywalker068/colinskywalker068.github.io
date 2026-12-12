@@ -10,7 +10,7 @@ icon: favicon.png
 og_image: /assets/img/colin-zhao-share.jpg
 serve_og_meta: true
 serve_schema_org: true
-footer_text: 'Email <a href="mailto:yz11445@nyu.edu">Colin</a> · Built with <a href="https://github.com/alshedivat/al-folio">al-folio</a>.'
+footer_text: '<a href="mailto:yz11445@nyu.edu">Email</a> · <a href="https://github.com/alshedivat/al-folio">al-folio</a>'
 
 theme: al_folio_core
 al_folio:
@@ -42,6 +42,7 @@ enable_masonry: false
 enable_project_categories: true
 enable_publication_thumbnails: true
 enable_publication_badges: false
+filtered_bibtex_keywords: [abstract, arxiv, bibtex_show, pdf, preview, preview_alt, selected, website]
 enable_progressbar: false
 enable_medium_zoom: false
 back_to_top: false
