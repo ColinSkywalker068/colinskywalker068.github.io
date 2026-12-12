@@ -10,7 +10,7 @@ icon: favicon.png
 og_image: /assets/img/colin-zhao-share.jpg
 serve_og_meta: true
 serve_schema_org: true
-footer_text: '<a href="mailto:yz11445@nyu.edu">Email</a> · <a href="https://github.com/alshedivat/al-folio">al-folio</a>'
+footer_text: '<a href="mailto:yz11445@nyu.edu">Email</a> <a href="https://github.com/alshedivat/al-folio">al-folio</a>'
 
 theme: al_folio_core
 al_folio:
@@ -32,8 +32,8 @@ al_folio:
       enabled: false
 
 navbar_fixed: true
-footer_fixed: false
-max_width: 990px
+footer_fixed: true
+max_width: 930px
 search_enabled: false
 bib_search: true
 enable_darkmode: true

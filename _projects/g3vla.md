@@ -4,7 +4,7 @@ title: G³VLA
 description: How can a robot combine images from different camera angles?
 category: Robot Learning
 importance: 1
-img: assets/img/publication_preview/g3vla-teaser.webp
+img: assets/img/publication_preview/g3vla.webp
 permalink: /projects/g3vla/
 ---
 
@@ -12,7 +12,10 @@ We use camera calibration to help a vision-language-action model combine views o
 
 We tested G³VLA on real robots and three simulation benchmarks (LIBERO, RoboCasa24, and RoboTwin2.0). We also measured how changes in camera position affected manipulation.
 
-[Paper and citation]({{ '/publications/#peng2026g3vla' | relative_url }}) · [Robot demonstrations](https://sites.google.com/view/g3vla)
+<div class="project-links">
+  <a class="btn btn-sm" href="{{ '/publications/#peng2026g3vla' | relative_url }}">Paper and citation</a>
+  <a class="btn btn-sm" href="https://sites.google.com/view/g3vla">Robot demonstrations</a>
+</div>
 
 <figure class="research-figure">
   <img src="{{ '/assets/img/publication_preview/g3vla.webp' | relative_url }}" width="1200" height="645" loading="lazy" alt="G³VLA architecture showing the camera geometry module, policy backbone, and action prediction">

@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: 'Computer Science and Mathematics <span aria-hidden="true">·</span> <a href="https://www.nyu.edu/">New York University</a>'
+subtitle: 'Computer Science and Mathematics at <a href="https://www.nyu.edu/">New York University</a>'
 profile:
   align: right
   image: colin-zhao.webp
