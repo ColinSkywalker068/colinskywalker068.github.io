@@ -3,6 +3,7 @@ import { validateEncryptedFile, decryptFile } from "./lock-crypto.mjs";
 const form = document.querySelector("#unlock");
 const fieldset = form.querySelector("fieldset");
 const passwordInput = document.querySelector("#password");
+const reveal = document.querySelector("#reveal");
 const status = document.querySelector("#status");
 const gate = document.querySelector("#gate");
 const reader = document.querySelector("#reader");
@@ -13,6 +14,22 @@ let session;
 let attempt = 0;
 const usable = window.isSecureContext && !!globalThis.crypto?.subtle &&
   "serviceWorker" in navigator && "DecompressionStream" in window;
+
+function displayPassword(visible) {
+  passwordInput.type = visible ? "text" : "password";
+  reveal.setAttribute("aria-pressed", String(visible));
+}
+
+reveal.addEventListener("click", () => displayPassword(passwordInput.type === "password"));
+
+function matchReaderTheme() {
+  try {
+    const theme = localStorage.getItem("theme");
+    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+  } catch {
+    // Fall back to the device preference.
+  }
+}
 
 function askWorker(worker, message) {
   return new Promise((resolve, reject) => {
@@ -43,6 +60,8 @@ function lock(moveFocus = false) {
   gate.hidden = false;
   document.title = "Private website";
   passwordInput.value = "";
+  displayPassword(false);
+  matchReaderTheme();
   fieldset.disabled = !usable;
   status.textContent = usable ? "" : "Open this page over HTTPS in a browser that supports site encryption.";
   if (moveFocus && usable) passwordInput.focus();
@@ -61,6 +80,7 @@ form.addEventListener("submit", async event => {
   const currentAttempt = ++attempt;
   let password = passwordInput.value;
   passwordInput.value = "";
+  displayPassword(false);
   status.textContent = "Unlocking…";
   let message = "The website couldn’t be opened. Try again.";
   let bytes;

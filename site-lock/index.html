@@ -12,14 +12,31 @@
 </head>
 <body>
   <main id="gate">
+    <div class="keyline" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="26" height="26">
+        <path d="M7 10V7a5 5 0 0 1 10 0v3"/>
+        <rect x="4" y="10" width="16" height="12" rx="2"/>
+        <path d="M12 15v2.5"/>
+      </svg>
+    </div>
     <h1>Private website</h1>
     <form id="unlock" method="post">
       <fieldset disabled>
         <label for="password">Password</label>
         <div class="fields">
-          <input id="password" type="password" autocomplete="off" required aria-label="Website password" aria-describedby="status">
-          <button type="submit">Unlock</button>
+          <input id="password" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-label="Website password" aria-describedby="status">
+          <button type="button" id="reveal" aria-label="Show password" aria-pressed="false" aria-controls="password">
+            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path class="slash" d="M3 3l18 18"/>
+            </svg>
+          </button>
         </div>
+        <button type="submit" class="submit">
+          Unlock
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+        </button>
       </fieldset>
     </form>
     <p id="status" role="status"></p>

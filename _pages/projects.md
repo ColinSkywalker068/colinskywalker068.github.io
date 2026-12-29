@@ -14,14 +14,14 @@ display_categories: ["Robot Learning", "Embodied Intelligence", "Computer Vision
     {% assign group = projects | where: "category", category %}
     {% if group.size == 0 %}{% continue %}{% endif %}
     <h2 class="category" id="{{ category | slugify }}">{{ category }}</h2>
-    <div class="row row-cols-1 row-cols-md-3">
+    <div class="project-list">
       {% for project in group %}
         {% include projects.liquid %}
       {% endfor %}
     </div>
   {% endfor %}
 {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
+  <div class="project-list">
     {% for project in projects %}
       {% include projects.liquid %}
     {% endfor %}

@@ -1,4 +1,48 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Keep diagrams readable on narrow screens without navigating out of the locked page.
+  if (window.HTMLDialogElement?.prototype.showModal) {
+    document.querySelectorAll(".publications img[data-zoomable], .research-figure img[data-zoomable]").forEach((image) => {
+      const preview = image.closest("picture") || image;
+      if (preview.closest("a, button")) return;
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "enlarge-figure";
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.setAttribute("aria-label", "Enlarge " + (image.alt || "figure"));
+      trigger.title = "Enlarge figure";
+      preview.replaceWith(trigger);
+      trigger.append(preview);
+
+      trigger.addEventListener("click", () => {
+        const viewer = document.createElement("dialog");
+        viewer.className = "figure-viewer";
+        viewer.setAttribute("aria-label", "Enlarged figure");
+        viewer.innerHTML = `
+          <div class="figure-controls">
+            <button type="button" class="fit">Fit to window</button>
+            <button type="button" class="dismiss" autofocus>Close</button>
+          </div>
+          <div class="figure-scroll" tabindex="0" role="region" aria-label="Diagram"><img alt=""></div>`;
+        const full = viewer.querySelector("img");
+        full.alt = image.alt;
+        full.src = image.src;
+        const fit = viewer.querySelector(".fit");
+        fit.addEventListener("click", () => {
+          fit.textContent = viewer.classList.toggle("fitted") ? "Full size" : "Fit to window";
+        });
+        viewer.querySelector(".dismiss").addEventListener("click", () => viewer.close());
+        viewer.addEventListener("click", (event) => {
+          if (event.target === viewer) viewer.close();
+        });
+        viewer.addEventListener("close", () => viewer.remove(), { once: true });
+        document.body.append(viewer);
+        viewer.showModal();
+        const scroller = viewer.querySelector(".figure-scroll");
+        fit.hidden = scroller.scrollWidth <= scroller.clientWidth && scroller.scrollHeight <= scroller.clientHeight;
+      });
+    });
+  }
+
   const toggleSpecs = [
     { trigger: "button.abstract", target: ".abstract.hidden" },
     { trigger: "button.award", target: ".award.hidden" },

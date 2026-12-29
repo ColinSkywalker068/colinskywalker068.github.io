@@ -2,45 +2,46 @@
 layout: default
 ---
 <div class="post about-page">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
   <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+    <div class="introduction{% if page.profile %} has-portrait{% endif %}">
+      <header class="post-header">
+        <h1 class="post-title">
+          {% if site.title == 'blank' %}
+            <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+            {{ site.last_name }}
           {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
+            {{ site.title }}
           {% endif %}
-          {% if page.profile.image_small %}
-            {% assign profile_small_path = page.profile.image_small | prepend: 'assets/img/' %}
-            <img src="{{ profile_image_path | relative_url }}" srcset="{{ profile_small_path | relative_url }} 360w, {{ profile_image_path | relative_url }} 720w"
-              sizes="(max-width: 575px) min(60vw, 240px), (min-width: 830px) 240px, 30vw" class="profile-photo img-fluid rounded" width="720" height="900" loading="eager" fetchpriority="high"
-              alt="{{ page.profile.image_alt | default: site.title | escape }}">
-          {% else %}
-            {% include figure.liquid loading="eager" path=profile_image_path class=profile_image_class alt=page.profile.image_alt cache_bust=true %}
-          {% endif %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
+        </h1>
+        <p class="desc">{{ page.subtitle }}</p>
+      </header>
 
-    <div class="about-copy">{{ content }}</div>
+      {% if page.profile %}
+        <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
+          {% if page.profile.image %}
+            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+            {% if page.profile.image_circular %}
+              {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+            {% else %}
+              {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
+            {% endif %}
+            {% if page.profile.image_small %}
+              {% assign profile_small_path = page.profile.image_small | prepend: 'assets/img/' %}
+              <img src="{{ profile_image_path | relative_url }}" srcset="{{ profile_small_path | relative_url }} 360w, {{ profile_image_path | relative_url }} 720w"
+                sizes="(max-width: 575px) 29vw, (min-width: 880px) 220px, 25vw" class="profile-photo img-fluid rounded" width="720" height="900" loading="eager" fetchpriority="high"
+                alt="{{ page.profile.image_alt | default: site.title | escape }}">
+            {% else %}
+              {% include figure.liquid loading="eager" path=profile_image_path class=profile_image_class alt=page.profile.image_alt cache_bust=true %}
+            {% endif %}
+          {% endif %}
+          {% if page.profile.more_info %}
+            <div class="more-info">{{ page.profile.more_info }}</div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <div class="about-copy">{{ content }}</div>
+    </div>
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}

@@ -5,6 +5,7 @@ from pathlib import Path
 from shutil import copyfile
 
 PUBLIC_FILES = ("index.html", "robots.txt", "site-lock.css", "unlock-site.mjs", "site-lock-worker.js", "site.enc")
+GATE_FONTS = ("cormorant-garamond", "inter")
 SHELL_ROUTES = ("cv", "news", "personal", "projects", "projects/g3vla", "publications")
 
 
@@ -25,6 +26,12 @@ def main() -> None:
     destination.mkdir(parents=True, exist_ok=True)
     for name in PUBLIC_FILES:
         copyfile(source / name, destination / name)
+    # Only the typefaces used on the password screen and their licenses are public.
+    (destination / "fonts").mkdir()
+    for name in GATE_FONTS:
+        for suffix in (".woff2", "-ofl.txt"):
+            filename = name + suffix
+            copyfile(root / "assets/fonts" / filename, destination / "fonts" / filename)
     copyfile(root / "assets/js/lock-crypto.mjs", destination / "lock-crypto.mjs")
     copyfile(source / "index.html", destination / "404.html")
     for route in SHELL_ROUTES:

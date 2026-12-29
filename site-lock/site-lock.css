@@ -1,41 +1,107 @@
-:root {
-  color-scheme: dark;
-  --background: #0d0d0d;
-  --surface: #171717;
-  --heading: #e6d2ae;
-  --text: #f5f1e8;
-  --accent: #c9a66b;
-  --line: #aaa39a;
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
 }
 
+:root {
+  color-scheme: dark;
+  --background: light-dark(#f5f1e8, #0d0d0d);
+  --heading: light-dark(#30271b, #e6d2ae);
+  --text: light-dark(#403c35, #f5f1e8);
+  --accent: light-dark(#785a2d, #c9a66b);
+  --muted: light-dark(#6e6456, #aaa39a);
+  --rule: light-dark(#d9ccb5, #3d3324);
+  --field: light-dark(#faf7f1, #171717);
+}
 @media (prefers-color-scheme: light) {
+  :root:not([data-theme]) { color-scheme: light; }
+}
+:root[data-theme="light"] { color-scheme: light; }
+@supports not (color: light-dark(black, white)) {
   :root {
-    color-scheme: light;
-    --background: #f5f1e8;
-    --surface: #ebe5d9;
-    --heading: #30271b;
-    --text: #403c35;
-    --accent: #785a2d;
-    --line: #6e6456;
+    --background: Canvas;
+    --heading: CanvasText;
+    --text: CanvasText;
+    --accent: CanvasText;
+    --muted: CanvasText;
+    --rule: GrayText;
+    --field: Canvas;
   }
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; }
-body { background: var(--background); color: var(--text); font: 1rem/1.55 system-ui, sans-serif; }
-main { margin: min(28vh, 16rem) auto 0; width: min(100% - 2.5rem, 23rem); }
-h1 { margin: 0 0 1.6rem; font: 500 clamp(2rem, 7vw, 2.45rem)/1.15 Georgia, serif; color: var(--heading); }
+body { background: var(--background); color: var(--text); font: 1rem/1.5 Inter, system-ui, sans-serif; }
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: min(100% - 3rem, 22.5rem);
+  padding: 2.5rem 0 calc(2.5rem + 6vh);
+  margin-inline: auto;
+}
+svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.keyline { display: flex; align-items: center; justify-content: center; gap: 1.25rem; color: var(--accent); }
+.keyline svg { stroke-width: 1.35; }
+.keyline::after, .keyline::before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+h1 {
+  margin: 1.2rem 0 1.8rem;
+  text-align: center;
+  font: 600 clamp(2.35rem, 9vw, 2.9rem)/1.1 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -.02em;
+  color: var(--heading);
+}
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-label { display: block; font-size: .9rem; font-weight: 500; margin-bottom: .4rem; }
-.fields { display: flex; flex-wrap: wrap; gap: .65rem; }
-input, button { border-radius: 3px; padding: .6rem .75rem; font: inherit; min-height: 44px; }
-input { flex: 1; min-width: 9rem; background: var(--surface); border: 1px solid var(--line); color: var(--text); }
-button { background: var(--accent); color: var(--background); border: 1px solid var(--accent); cursor: pointer; font-weight: 500; padding-inline: 1.1rem; }
-button:hover { background: var(--background); color: var(--accent); }
+label { display: block; font-size: .875rem; font-weight: 500; margin-bottom: .45rem; }
+.fields { position: relative; }
+input, button { border-radius: 4px; padding: .7rem .9rem; font: inherit; }
+input {
+  width: 100%;
+  height: 3rem;
+  padding-right: 3rem;
+  background: var(--field);
+  border: 1px solid var(--muted);
+  border-color: color-mix(in srgb, var(--muted), var(--rule) 35%);
+  color: var(--text);
+}
+input:focus { border-color: var(--accent); }
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  border: 0;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--background);
+  font-size: .94rem;
+  font-weight: 600;
+}
+.submit { margin-top: 1rem; width: 100%; height: 3rem; }
+button:hover { background: var(--heading); }
 button:disabled { cursor: wait; }
+#reveal { position: absolute; inset: 0 0 0 auto; background: none; color: var(--muted); }
+#reveal:hover { color: var(--text); }
+#reveal[aria-pressed="false"] .slash { display: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-#status { min-height: 1.6rem; font-size: .9rem; }
+#reveal:focus-visible { outline-offset: -5px; }
+#status { min-height: 1.6rem; text-align: center; color: var(--muted); font-size: .875rem; margin: 1rem 0 0; }
 #reader { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
 #lock { align-self: flex-end; margin: .5rem; font-size: .875rem; }
 iframe { flex: 1; width: 100%; min-height: 0; border: 0; }

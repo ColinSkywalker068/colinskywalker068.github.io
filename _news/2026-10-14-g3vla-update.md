@@ -1,5 +1,6 @@
 ---
 layout: post
+title: G³VLA revision
 date: 2026-10-14
 inline: true
 ---

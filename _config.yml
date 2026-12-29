@@ -33,7 +33,7 @@ al_folio:
 
 navbar_fixed: true
 footer_fixed: true
-max_width: 930px
+max_width: 1000px
 search_enabled: false
 bib_search: true
 enable_darkmode: true

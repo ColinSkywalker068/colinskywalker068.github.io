@@ -5,6 +5,7 @@ description: How can a robot combine images from different camera angles?
 category: Robot Learning
 importance: 1
 img: assets/img/publication_preview/g3vla.webp
+img_alt: G³VLA camera geometry and training architecture
 permalink: /projects/g3vla/
 ---
 
@@ -18,6 +19,6 @@ We tested G³VLA on real robots and three simulation benchmarks (LIBERO, RoboCas
 </div>
 
 <figure class="research-figure">
-  <img src="{{ '/assets/img/publication_preview/g3vla.webp' | relative_url }}" width="1200" height="645" loading="lazy" alt="G³VLA architecture showing the camera geometry module, policy backbone, and action prediction">
+  <img src="{{ '/assets/img/publication_preview/g3vla.webp' | relative_url }}" width="1200" height="645" loading="lazy" data-zoomable alt="G³VLA architecture showing the camera geometry module, policy backbone, and action prediction">
   <figcaption>G³VLA architecture. Resized from <a href="https://arxiv.org/abs/2606.24472">Peng et al.</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</figcaption>
 </figure>

@@ -1,0 +1,13 @@
+<a class="card{% if project.img %} with-figure{% endif %}" href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
+  {% if project.img %}
+    <img src="{{ project.img | relative_url }}" alt="{{ project.img_alt | default: '' | escape }}">
+  {% endif %}
+  <div class="card-body">
+    <h3 class="card-title">{{ project.title }}</h3>
+    <p class="card-text">{{ project.description }}</p>
+    <span class="project-link">
+      View project
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+    </span>
+  </div>
+</a>
