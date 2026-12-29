@@ -13,7 +13,6 @@ This site uses [al-folio v1.2](https://github.com/alshedivat/al-folio/tree/v1.2)
 | Projects | `_projects/` and the existing category list in `_pages/projects.md` |
 | CV | Encrypted file in `assets/pdf/colin-zhao-cv.enc` |
 | Personal writing | `_pages/personal.md` and the optional `_notes/` collection |
-| Personal gallery | `_data/sculptures.yml` and `assets/img/art/` (public-domain images linked to The Met by object ID) |
 
 Copy an existing entry to add news or a project. A project can contain Markdown, math, a diagram, or a video. Supply alt text and captions where needed. For a gallery, wrap figures with captions in a `div` using the `gallery` class. For an essay, add a file under `_notes` with `layout: page`, a `title`, and a `date`. The personal page links to each note.
 

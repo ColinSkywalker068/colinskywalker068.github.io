@@ -188,7 +188,7 @@ a:hover { text-underline-offset: .2em; }
   vertical-align: middle;
 }
 .contact-links svg { width: 1.1rem; height: 1.1rem; }
-.about-page article > h2, .art-study h2,
+.about-page article > h2,
 .publications h2.bibliography, .projects h2.category {
   display: flex;
   align-items: center;
@@ -197,7 +197,7 @@ a:hover { text-underline-offset: .2em; }
   margin: var(--section-gap) 0 1rem;
   border: 0;
 }
-.about-page article > h2::after, .art-study h2::after,
+.about-page article > h2::after,
 .publications h2.bibliography::before, .projects h2.category::before {
   content: "";
   flex: 1;
@@ -389,7 +389,6 @@ html:has(.figure-viewer[open]) { overflow: hidden; }
 .figure-viewer.fitted img { max-width: 100%; max-height: calc(100dvh - 6rem); margin: auto; }
 figcaption { font-size: .86rem; margin-top: .7rem; text-wrap: pretty; }
 .research-figure figcaption a { white-space: nowrap; }
-.art-study h2 { margin-bottom: 1.45rem; }
 .gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -398,10 +397,7 @@ figcaption { font-size: .86rem; margin-top: .7rem; text-wrap: pretty; }
 .gallery figure { margin: 0; }
 .gallery img { display: block; width: 100%; height: auto; border-radius: 3px; }
 .gallery > a { display: block; text-decoration: none; }
-.gallery .work-title { display: block; color: var(--scholar-heading); font: 600 1.5rem/1.25 var(--scholar-serif); margin-bottom: .2rem; }
-.gallery a:hover .work-title { color: var(--scholar-link); text-decoration: underline; text-decoration-thickness: 1px; }
 .gallery figcaption { margin-top: .85rem; }
-.art-credit { margin: 1.75rem 0 0; font-size: .82rem; color: var(--scholar-meta); }
 .cv .card { box-shadow: none; border-radius: 0; border: 0; border-top: 1px solid var(--scholar-rule); }
 .cv .card-title { color: var(--scholar-heading); }
 .cv .card-title { font-size: 1.55rem; }
@@ -533,11 +529,7 @@ html { scroll-padding-block: calc(var(--nav-height) + 1rem) 4rem; }
   .projects .card.with-figure { grid-template-columns: 1fr; }
   .projects .card .project-link { margin-top: .5rem; }
   .project-links .btn { padding-inline: .55rem; }
-  .art-study h2 { font-size: 1.55rem; gap: .75rem; }
   .gallery { grid-template-columns: 1fr; gap: 1.5rem; }
-  .art-study figure { display: grid; grid-template-columns: 40% 1fr; column-gap: 1.2rem; align-items: center; }
-  .art-study .work-title { font-size: 1.35rem; }
-  .art-study figcaption { margin: 0; }
   footer.fixed-bottom .container { font-size: .75rem; }
   footer.fixed-bottom a { margin-left: .45rem; }
 }
